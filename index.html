@@ -212,6 +212,22 @@
       white-space: nowrap;
       border: 0;
     }
+
+    /* Keep the HUD inside the viewport: whatever does not fit scrolls instead of being cut off */
+    #hudRoot > header,
+    #hudRoot > footer {
+      max-height: 46dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+    }
+    #hudRoot > footer { max-height: 52dvh; }
+    #hudRoot > header::-webkit-scrollbar,
+    #hudRoot > footer::-webkit-scrollbar { width: 5px; }
+    #hudRoot > header::-webkit-scrollbar-thumb,
+    #hudRoot > footer::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
   </style>
 </head>
 <body class="bg-[#0f131a] text-slate-100 antialiased selection:bg-orange-500/40">
@@ -370,7 +386,7 @@
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-nowrap items-center gap-1.5 overflow-x-auto studio-scroll pb-0.5">
           <button id="rotXBtn" class="pro-btn min-h-[40px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white" title="Rotate X 90° (X)">Rot X</button>
           <button id="rotYBtn" class="pro-btn min-h-[40px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white" title="Rotate Y 90° (Y / R)">Rot Y</button>
           <button id="rotZBtn" class="pro-btn min-h-[40px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white" title="Rotate Z 90° (Z)">Rot Z</button>
@@ -428,7 +444,7 @@
         <!-- Scrollable Parts Shelf (Horizontal on desktop/landscape, wraps smoothly if expanded) -->
         <div id="trayBody" class="px-2.5 py-2">
           <div id="trayFilterRow" class="flex items-center gap-1.5 mb-2 overflow-x-auto studio-scroll pb-1"></div>
-          <div id="partsList" class="studio-scroll flex gap-2 pb-1.5 max-h-[146px] overflow-x-auto overflow-y-auto items-stretch" role="listbox" aria-label="Available Technic parts"></div>
+          <div id="partsList" class="studio-scroll flex gap-2 pb-1.5 max-h-[min(146px,18dvh)] overflow-x-auto overflow-y-auto items-stretch" role="listbox" aria-label="Available Technic parts"></div>
         </div>
       </section>
     </footer>
