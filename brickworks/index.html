@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brickworks — build the set, brick by brick</title>
+<meta name="description" content="A small 3D brick puzzle: pick the next piece from the bag, place it, finish the set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>brickworks</h1>
+  <div class="controls">
+    <label for="set">set</label>
+    <select id="set"></select>
+    <button id="reset" type="button">start over</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-wrap">
+    <canvas id="stage" aria-label="the model being built"></canvas>
+    <div class="progress">
+      <span id="count">0 / 0</span>
+      <div class="track"><div id="bar" class="fill"></div></div>
+    </div>
+    <div id="done" class="done" hidden>
+      <p>set complete</p>
+      <button id="next-set" type="button">next</button>
+    </div>
+  </section>
+
+  <aside class="bag">
+    <h2 id="set-name"></h2>
+    <p id="set-blurb" class="blurb"></p>
+    <ol id="bag" class="parts"></ol>
+    <p class="hint">Click the next piece — or press space. Drag the model to look around.</p>
+  </aside>
+</main>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
