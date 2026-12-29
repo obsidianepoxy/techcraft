@@ -1,36 +1,44 @@
-# bloom run
+# brickworks
 
-A tiny 3D arcade game: fly a glowing ship through the rings, miss one and you lose a life.
-three.js draws it, `UnrealBloomPass` makes it glow.
+A small 3D brick puzzle. Pick the next piece from the bag, place it, finish the set.
 
 **Play:** https://obsidianepoxy.github.io/bloom-run/
 
-## Controls
+## What it is
 
-- **← →** or **A D** to steer
-- on a phone, drag anywhere on the screen
-- **space** / **enter** to start, or the button
+Four sets — a little car, a tiny house, a robot, a rocket. Each one is a blueprint of parts
+(boxes, plates, wheels, cones) with a position and a colour. Every part starts as a faint ghost in
+the 3D view; the next one glows. Click it in the bag (or press space) and it snaps into place.
 
-## What's in it
+Drag the model to look around. The set is finished when the bag is empty.
 
-- a neon ring course that speeds up as you go — three lives, score, best score kept in localStorage
-- the whole postprocessing chain is vendored: `EffectComposer`, `RenderPass`, `UnrealBloomPass` and
-  the two shaders they need, next to `three.module.min.js` in `vendor/`
-- no CDN, no build step, no dependencies to install — open `index.html`
-
-## How it works
-
-`game.js` is the whole game: a ship (an octahedron), a pool of torus rings that fly toward the
-camera, a collision check when a ring crosses z = 0, and a `requestAnimationFrame` loop with a
-clamped delta time. The bloom pass is the only post effect.
-
-## Files
+## How it is put together
 
 ```
-index.html   the page and the HUD
-game.js      the game
-vendor/      three.js r160 + the postprocessing files it uses
+index.html      the page — no CDN, no framework
+styles.css      one stylesheet
+js/sets.js      the blueprints: colours + the four sets
+js/scene.js     three.js: lights, floor, ghosts, bricks, the little pop
+js/main.js      the bag, the counter, the buttons
+vendor/         three.js r160 (module build), vendored
 ```
+
+Nothing is fetched at runtime: no Tailwind, no Google Fonts, no Tone.js, no CDN script tags.
+`vendor/three.module.min.js` is loaded through an import map.
+
+## Adding a set
+
+Add an entry to `SETS` in `js/sets.js`:
+
+```js
+{ id: "boat", name: "Boat", blurb: "Hull, mast, sail.", parts: [
+  { name: "hull", type: "brick", x: 0, y: 0, z: 0, w: 4, h: 1, d: 2, color: "tan" },
+  ...
+] }
+```
+
+`y` is the bottom of the part; sizes are in studs. `type` is one of `brick`, `plate`, `wheel`,
+`cone`, `slope`.
 
 ## License
 
