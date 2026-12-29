@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>bloom run — a neon ring game</title>
+<meta name="description" content="A tiny 3D arcade game: fly through the rings, don't miss. three.js with a bloom pass.">
+<style>
+  :root { --ink: #eaf6ff; --dim: #7d93b3; --cyan: #00e5ff; --pink: #ff2bd6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #03050a; color: var(--ink); overflow: hidden;
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+  #scene { display: block; width: 100vw; height: 100vh; touch-action: none; }
+
+  .hud { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between;
+    padding: 14px 18px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    pointer-events: none; text-shadow: 0 0 12px rgba(0, 229, 255, 0.5); }
+  .hud b { color: var(--cyan); font-weight: 600; }
+  .lives { color: var(--pink); letter-spacing: 2px; }
+
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 14px; text-align: center; padding: 20px;
+    background: radial-gradient(circle at 50% 45%, rgba(0, 229, 255, 0.07), rgba(3, 5, 10, 0.88) 70%);
+    transition: opacity 0.25s ease; }
+  .overlay.hidden { opacity: 0; pointer-events: none; }
+  h1 { margin: 0; font-size: clamp(2rem, 8vw, 4rem); letter-spacing: 0.06em; text-transform: uppercase;
+    text-shadow: 0 0 26px rgba(0, 229, 255, 0.65), 0 0 60px rgba(255, 43, 214, 0.4); }
+  p { margin: 0; color: var(--dim); font-size: 14px; line-height: 1.6; max-width: 34ch; }
+  .big { font-size: clamp(1.4rem, 5vw, 2rem); color: var(--ink); }
+  .keys { color: var(--dim); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  kbd { border: 1px solid #2a3a52; border-radius: 4px; padding: 2px 6px; color: var(--ink); }
+  button { font: inherit; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 12px 26px; border-radius: 999px; cursor: pointer; color: #03050a; font-weight: 700;
+    background: var(--cyan); border: 0; box-shadow: 0 0 24px rgba(0, 229, 255, 0.6); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .stamp { position: fixed; right: 14px; bottom: 10px; font-size: 10px; letter-spacing: 0.12em; color: #3c4d66; }
+  .stamp a { color: #3c4d66; }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="game view"></canvas>
+
+<div class="hud">
+  <span>score <b id="score">0</b></span>
+  <span class="lives" id="lives">♥♥♥</span>
+  <span>best <b id="best">0</b></span>
+</div>
+
+<div class="overlay" id="overlay">
+  <h1 id="title">bloom run</h1>
+  <p id="blurb">Fly through the glowing rings. Miss one and you lose a life — three and it is over.</p>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> or drag — on a phone, slide your thumb</p>
+  <button id="start">start</button>
+  <p id="final" class="big"></p>
+</div>
+
+<div class="stamp">bloom run · v1.0 · <a href="https://obsidianepoxy.github.io/">obsidianepoxy</a></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/": "./vendor/jsm/"
+  }
+}
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
