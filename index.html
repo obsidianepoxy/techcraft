@@ -608,13 +608,15 @@
   </div>
 
   <!-- ==================== COMPLETION CELEBRATION BANNER ==================== -->
-  <div id="victoryBanner" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-3xl p-4 max-w-md w-[calc(100%-24px)] border border-amber-400/50 text-center animate-slide-up pointer-events-auto wrap-safe">
-    <div class="text-2xl mb-1" aria-hidden="true">🏆</div>
-    <h2 class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-amber-300 via-orange-400 to-cyan-300 bg-clip-text text-transparent">Apex GT-500 Complete!</h2>
-    <p class="text-xs text-slate-300 mt-1 mb-3 leading-relaxed">All 500 authentic Technic pieces assembled! Toggle <strong>Test Engine</strong> to fire up the V8 pistons, spinning gears, steering, and wheels.</p>
-    <div class="flex justify-center gap-2 flex-wrap">
-      <button id="victoryTestBtn" class="pro-btn min-h-[38px] px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-xs font-extrabold text-white">Fire Up V8 Engine</button>
-      <button id="victoryDismissBtn" class="pro-btn min-h-[38px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200">Keep Viewing</button>
+  <div id="victoryBanner" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pointer-events-none">
+    <div class="glass-panel rounded-3xl p-5 w-full max-w-sm max-h-[85dvh] overflow-y-auto studio-scroll border border-amber-400/50 text-center animate-slide-up wrap-safe pointer-events-auto">
+      <div class="text-2xl mb-1" aria-hidden="true">🏆</div>
+      <h2 class="text-base sm:text-lg font-extrabold bg-gradient-to-r from-amber-300 via-orange-400 to-cyan-300 bg-clip-text text-transparent">Apex GT-500 Complete!</h2>
+      <p class="text-xs text-slate-300 mt-1 mb-3 leading-relaxed">All 500 authentic Technic pieces assembled! Toggle <strong>Test Engine</strong> to fire up the V8 pistons, spinning gears, steering, and wheels.</p>
+      <div class="flex justify-center gap-2 flex-wrap">
+        <button id="victoryTestBtn" class="pro-btn min-h-[38px] px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-xs font-extrabold text-white">Fire Up V8 Engine</button>
+        <button id="victoryDismissBtn" class="pro-btn min-h-[38px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200">Keep Viewing</button>
+      </div>
     </div>
   </div>
 
@@ -2476,7 +2478,7 @@
         }
 
         // Tag every child mesh for raycasting lookup
-        mesh.traverse(ch => { if (ch.isMesh) ch.userData = { partId: id, isSandbox: false }; });
+        mesh.traverse(ch => { if (ch.isMesh) { ch.userData.partId = id; ch.userData.isSandbox = false; } });
         modelRoot.add(mesh);
         placedMeshes.set(id, mesh);
 
